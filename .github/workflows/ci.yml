@@ -1,0 +1,55 @@
+name: Observability IaC CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  terraform:
+    name: Terraform Format & Validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.5"
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Init (no backend)
+        run: terraform init -backend=false
+
+      - name: Validate
+        run: terraform validate
+
+  lint-scripts:
+    name: Python, Bash & YAML Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python syntax check
+        run: python3 -m py_compile scripts/simulate_load.py k8s/sample-app/app.py
+
+      - name: Bash syntax check
+        run: bash -n scripts/inject_fault.sh
+
+      - name: YAML lint
+        run: |
+          pip install pyyaml
+          python3 -c 'import pathlib, yaml; [yaml.safe_load_all(p.read_text()) for p in pathlib.Path("k8s").rglob("*.yaml")]'
