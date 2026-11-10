@@ -1,0 +1,15 @@
+subscription_id                    = "00000000-0000-0000-0000-000000000000"
+location                           = "eastus"
+prefix                             = "dt-obs"
+environment                        = "prod"
+aks_node_count                     = 1
+aks_vm_size                        = "Standard_B2s"
+azure_tenant_id                    = "00000000-0000-0000-0000-000000000000"
+azure_app_id                       = "00000000-0000-0000-0000-000000000000"
+alert_email                        = "sre-alerts@example.com"
+enable_dynatrace_azure_integration = true
+
+# Export secrets instead of placing them here:
+# export TF_VAR_azure_client_secret="..."
+# export DYNATRACE_ENV_URL="https://YOUR_ENV.live.dynatrace.com"
+# export DYNATRACE_API_TOKEN="dt0c01...."
