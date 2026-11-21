@@ -1,0 +1,31 @@
+apiVersion: dynatrace.com/v1beta2
+kind: DynaKube
+metadata:
+  name: aks-observability
+  namespace: dynatrace
+spec:
+  # Replace YOUR_ENV_ID with your Dynatrace SaaS environment ID
+  apiUrl: https://YOUR_ENV_ID.live.dynatrace.com/api
+
+  oneAgent:
+    classicFullStack:
+      tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/master
+          operator: Exists
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Exists
+
+  activeGate:
+    capabilities:
+      - routing
+      - kubernetes-monitoring
+      - dynatrace-api
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
