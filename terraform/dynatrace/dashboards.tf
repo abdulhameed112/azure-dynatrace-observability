@@ -51,11 +51,6 @@ resource "dynatrace_dashboard" "golden_signals" {
       width  = 456
       height = 304
     }
-    queries {
-      query {
-        metric = "builtin:service.requestCount.total:splitBy()"
-      }
-    }
   }
 
   tile {
@@ -67,11 +62,6 @@ resource "dynatrace_dashboard" "golden_signals" {
       left   = 456
       width  = 456
       height = 304
-    }
-    queries {
-      query {
-        metric = "builtin:service.response.time:percentile(95)"
-      }
     }
   }
 }
